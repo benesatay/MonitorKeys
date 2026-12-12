@@ -82,6 +82,7 @@ let marker: Int64 = 0x4D4B   // kendi urettigimiz olaylari ayirt etmek icin
 var mHeld = false, mUsed = false, mLast = Date.distantPast
 var log: [String] = []
 var tap: CFMachPort?
+var swallowedSys = Set<Int>()   // basmasi yutulan sistem tuslari; birakmalari da yutulur
 
 func note(_ s: String) { log.append(s); if log.count > 14 { log.removeFirst() } }
 // Imlec Evrensel Denetim ile baska bir Mac'e gectiyse bu Mac'teki imlec ekran kenarinda takili kalir.
@@ -134,14 +135,26 @@ let callback: CGEventTapCallBack = { _, type, event, _ in
         guard let ns = NSEvent(cgEvent: event), ns.subtype.rawValue == 8 else { return Unmanaged.passUnretained(event) }
         let code = (ns.data1 & 0xFFFF0000) >> 16
         let down = ((ns.data1 & 0xFF00) >> 8) == 0xA
+        let isRepeat = (ns.data1 & 0x1) != 0
         note("sistem tusu \(code) \(down ? "asagi" : "yukari") monitor:\(m ? "evet" : "hayir")")
-        // Cmd + klavye isigi tuslari (F4/F5, sistem tusu 21/22) = parlaklik azalt/art
-        if (code == 21 || code == 22) && event.flags.contains(.maskCommand) && m {
-            if down { handleMedia(code == 22 ? 2 : 3) }; return nil
+        // Hangi monitor komutu? (Cmd + klavye isigi tuslari 21/22 = parlaklik azalt/art)
+        let action: Int?
+        if code == 21 || code == 22 { action = event.flags.contains(.maskCommand) ? (code == 22 ? 2 : 3) : nil }
+        else if [0, 1, 2, 3, 7].contains(code) { action = code }
+        else { action = nil }
+        guard let a = action else { return Unmanaged.passUnretained(event) }
+        // Basma, tekrar ve birakma ayni yere gitmeli. Basma macOS'a gidip birakma yutulursa
+        // macOS tusu basili sanar ve ses gostergesi ekranda takili kalir.
+        if down {
+            if isRepeat {
+                if swallowedSys.contains(code) { handleMedia(a); return nil }
+                return Unmanaged.passUnretained(event)
+            }
+            if m { swallowedSys.insert(code); handleMedia(a); return nil }
+            swallowedSys.remove(code)
+            return Unmanaged.passUnretained(event)
         }
-        guard [0, 1, 2, 3, 7].contains(code) else { return Unmanaged.passUnretained(event) }
-        // Option + ses artir/azalt = parlaklik artir/azalt (parlaklik tusu olmayan klavyeler icin)
-        if m { if down { handleMedia(code) }; return nil }
+        if swallowedSys.remove(code) != nil { return nil }
         return Unmanaged.passUnretained(event)
     }
 
