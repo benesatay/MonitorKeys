@@ -9,7 +9,7 @@ cat > build/MonitorKeys.app/Contents/Info.plist <<P
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>MonitorKeys</string><key>CFBundleIdentifier</key><string>local.monitorkeys</string>
 <key>CFBundleName</key><string>MonitorKeys</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.1</string><key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>1.2</string><key>CFBundleVersion</key><string>3</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/><key>CFBundleInfoDictionaryVersion</key><string>6.0</string><key>NSPrincipalClass</key><string>NSApplication</string><key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
 </dict></plist>
 P

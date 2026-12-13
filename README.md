@@ -13,8 +13,15 @@ Menüde "yanit veren: 1" ya da daha fazlası yazıyorsa monitör destekleniyor d
 
 ## Tuşlar
 - Ses artır / azalt / sessiz: monitörün sesi
-- Parlaklık artır / azalt: monitörün parlaklığı
-- Ctrl + Option + Yukarı / Aşağı ok: monitörün parlaklığı (parlaklık tuşu olmayan klavyeler için)
+- Parlaklık tuşları (klavyede varsa): monitörün parlaklığı
+- Parlaklık kısayolu: varsayılanı Ctrl + Option + Yukarı / Aşağı ok
+
+Kısayollar menü çubuğundaki simgeye tıklanınca açılan menüde görünür. Parlaklık kısayolunu
+değiştirmek için menüde "Degistir..." seçilir ve yeni tuş kombinasyonuna basılır (Esc: iptal).
+Tek başına harf tuşu kabul edilmez; Ctrl/Option/Cmd/Shift ile birlikte ya da bir F tuşu seçilmelidir.
+
+Parlaklık tuşu olmayan klavyelerde, klavyenin kendi uygulamasıyla (örneğin Logitech için
+Logi Options+) bir tuşa bu kısayolu atamak mümkündür.
 
 Birden çok harici monitör varsa hepsi birlikte ayarlanır. Dizüstü Mac'lerde tuşlar, imleç dahili
 ekrandayken de harici monitörü ayarlar. Evrensel Denetim ile imleç başka bir Mac'e geçtiğinde
@@ -39,7 +46,7 @@ izinlerin yeniden verilmesi gerekebilir.
 ## Uyarı
 - Apple'ın belgelenmemiş (özel) API'lerini kullanır; bir macOS güncellemesi sonrasında çalışmayabilir.
 - Az sayıda cihazda denendi; DDC/CI desteği monitörden monitöre değişir.
-- Tuşları yakalayabilmek için klavye olaylarını dinler; hiçbir şeyi diske yazmaz, internete göndermez.
+- Tuşları yakalayabilmek için klavye olaylarını dinler. Diske yalnızca seçilen kısayolları kaydeder, internete hiçbir şey göndermez.
 
 ## Lisans
 [MIT](LICENSE)
